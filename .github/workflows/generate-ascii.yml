@@ -1,0 +1,26 @@
+name: Generate ASCII Artworkflow
+
+on: 
+  push
+
+jobs:
+    asci_art_job:
+        runs-on: ubuntu-latest
+        steps:
+            - name: Checkout Repository
+              uses: actions/checkout@v7
+
+            - name: Install cowsay
+              run: sudo apt-get install -y cowsay
+
+            - name: Execute cowsay and Generate ASCII Art
+              run: cowsay -f dragon "Run forcover, I am the dragon!" >> dragon.txt
+
+            - name: Test file exiss
+              run: grep -i "dragon" dragon.txt
+
+            - name: Read file contents
+              run: cat dragon.txt
+            
+            - name: List repo files
+              run: ls -altr
