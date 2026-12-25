@@ -1,0 +1,18 @@
+name: First Workflow
+on: push
+jobs:
+    fist_job:
+        runs-on: ubuntu-latest
+        steps:
+            - name: Welcome Message
+              run: echo "Hello, welcome to my first GitHub Actions workflow!"
+
+            - name: List files in the repository
+              run: ls -la
+            
+            - name: Display current date and time
+              run: date
+
+            - name: Read the contents of a file
+              run: cat README.md
+            
