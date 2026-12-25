@@ -14,4 +14,6 @@ jobs:
               run: ls -altr
 
             - name: Executing ASCII Art Script
-              run: ./asci-script.sh
+              run: |
+                chmod +x .github/workflows/asci-script.sh
+                ./.github/workflows/asci-script.sh
