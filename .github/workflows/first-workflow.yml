@@ -7,15 +7,22 @@ jobs:
             - name: Checkout Repository
               uses: actions/checkout@v7
 
-            - name: Welcome Message
-              run: echo "Hello, welcome to my first GitHub Actions workflow!"
-
-            - name: List files in the repository
-              run: ls -la
+            - name: List and Read Files
+              run: |
+                echo "Hello, welcome to my first GitHub Actions workflow!"
+                ls -altr
+                cat README.md
             
-            - name: Display current date and time
-              run: date
+            - name: Generate ASCII Art
+              run: cowsay "Hello from GitHub Actions!" > ascii_art.txt
+ 
 
-            - name: Read the contents of a file
-              run: cat README.md
+            # - name: List files in the repository
+            #   run: ls -la
+            
+            # - name: Display current date and time
+            #   run: date
+
+            # - name: Read the contents of a file
+            #   run: cat README.md
             
