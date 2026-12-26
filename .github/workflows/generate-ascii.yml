@@ -4,16 +4,53 @@ on:
   push
 
 jobs:
-    asci_art_job:
+    build_job_1:
         runs-on: ubuntu-latest
         steps:
             - name: Checkout Repository
               uses: actions/checkout@v7
 
-            - name: List repo files
-              run: ls -altr
+            - name: Install cowsay
+              run: sudo apt-get install cowsay -y
 
-            - name: Executing ASCII Art Script
-              run: |
-                chmod +x .github/workflows/asci-script.sh
-                ./.github/workflows/asci-script.sh
+            - name: Executing ASCII Artwork
+              run: cowsay -f dragon "Run forcover, I am the dragon!" >> dragon.txt
+
+            - name: Upload generated ASCII art
+              uses: actions/upload-artifact@v4
+              with:
+                name: dragon-output
+                path: dragon.txt
+
+            - name: Sleep for 30 seconds
+              run: sleep 30
+
+    test_job_2:
+        runs-on: ubuntu-latest
+        needs: build_job_1
+        steps:
+            - name: Download generated ASCII art
+              uses: actions/download-artifact@v4
+              with:
+                name: dragon-output
+
+            - name: Sleep for 10 seconds
+              run: sleep 10
+
+            - name: Validate generated ASCII art
+              run: grep -qi "dragon" dragon.txt
+
+    deploy_job_2:
+        runs-on: ubuntu-latest
+        needs: test_job_2
+        steps:
+            - name: Download generated ASCII art
+              uses: actions/download-artifact@v4
+              with:
+                name: dragon-output
+
+            - name: Read file
+              run: cat dragon.txt
+
+            - name: Deploy
+              run: echo "Deploying the ASCII art"
